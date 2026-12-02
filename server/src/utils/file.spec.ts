@@ -4,9 +4,9 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PassThrough, Readable } from 'node:stream';
-import { CacheControl } from 'src/enum';
-import { LoggingRepository } from 'src/repositories/logging.repository';
-import { ImmichFileResponse, sendFile } from 'src/utils/file';
+import { CacheControl } from 'src/enum.js';
+import { LoggingRepository } from 'src/repositories/logging.repository.js';
+import { ImmichFileResponse, sendFile } from 'src/utils/file.js';
 
 const identityDecrypt = (cipherStream: Readable) => cipherStream.pipe(new PassThrough());
 

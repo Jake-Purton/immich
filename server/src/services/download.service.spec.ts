@@ -56,6 +56,7 @@ describe(DownloadService.name, () => {
     it('should return the original file when the unedited version is requested', async () => {
       const archiveMock = {
         addFile: vitest.fn(),
+        addReadable: vitest.fn(),
         finalize: vitest.fn(),
         stream: new Readable(),
       };
@@ -76,6 +77,7 @@ describe(DownloadService.name, () => {
     it('should not return the unedited version when requested using a shared link', async () => {
       const archiveMock = {
         addFile: vitest.fn(),
+        addReadable: vitest.fn(),
         finalize: vitest.fn(),
         stream: new Readable(),
       };

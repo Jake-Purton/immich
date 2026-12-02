@@ -34,9 +34,11 @@ export class AssetFileRepository {
   async update(assetFile: Updateable<AssetFileTable> & { id: string }) {
     const { id, ...value } = assetFile;
 
-    if (Object.values(value).some((item) => item !== undefined)) {
-      await this.db.updateTable('asset_file').set(value).where('id', '=', asUuid(id)).execute();
+    if (Object.values(value).every((item) => item === undefined)) {
       return;
     }
+
+    await this.db.updateTable('asset_file').set(value).where('id', '=', asUuid(id)).execute();
+    return;
   }
 }
